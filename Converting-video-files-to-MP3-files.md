@@ -49,5 +49,4 @@ If the video was an anime episode, I might want to cut the ending.
 We can finally give the command of conversion to ffmpeg.
 ```bash
     y | ffmpeg -i "$s" $dest/${title}${count}
-done
 ```
