@@ -36,8 +36,7 @@ Let's break out this line `duration=$(ffmpeg -i "$s" 2>&1 | grep Duration | cut 
     echo Duration expressed as minutes and seconds : $minSec $min $sec
 ```
 here I am extracting the minutes and seconds and putting them in their related variables. I nevere needed to deal to an hour long over videos so far.
-
-
+If the video was an anime episode, I might want to cut the ending.
 ```bash
     let ending=0
     #subtract the ending duration from the whole video duration
@@ -47,9 +46,8 @@ here I am extracting the minutes and seconds and putting them in their related v
     formatLength=00:$min:$sec
     echo Target length: $formatLength
 ```
-
+We can finally give the command of conversion to ffmpeg.
+```bash
     y | ffmpeg -i "$s" $dest/${title}${count}
-    # y | ffmpeg -i "$s" -to $formatLength $dest/$title_$count.mp3
-
 done
 ```
