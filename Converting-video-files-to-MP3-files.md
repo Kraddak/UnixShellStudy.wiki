@@ -22,24 +22,23 @@ do
     duration=$(ffmpeg -i "$s" 2>&1 | grep Duration | cut -c 13-23)
     echo Video length: $duration    
 ```
-
+Let's break out this line `duration=$(ffmpeg -i "$s" 2>&1 | grep Duration | cut -c 13-23)`
+1. ffmpeg -i "$s" 2>&1 : `ffmpeg -i "$s"` will give us some informations about the video in $s. The redirection of sterr to stout is for mantaining the output (2>&1) format constant. So this is basically a string with informations about the video.
+2. grep Duration : we search the line containing the "Duration" string.
+3. cut -c 13-23 : we cut the string from the 13 position to the 23.
+4. The variabal duration will contains something like "00:00:00.00". 
 
 ```bash
-for x in $(ls "$src")
-do
-    let count=$count+1
-    s="$src/$x"
-    echo Path source: $s
-
-    duration=$(ffmpeg -i "$s" 2>&1 | grep Duration | cut -c 13-23)
-    echo Video length: $duration    
-
     minSec=${duration/??:/}
     minSec=${minSec/\.??/}
     min=${minSec/:??/}
     sec=${minSec/??:/}
     echo Duration expressed as minutes and seconds : $minSec $min $sec
+```
+here I am extracting the minutes and seconds and putting them in their related variables. I nevere needed to deal to an hour long over videos so far.
 
+
+```bash
     let ending=0
     #subtract the ending duration from the whole video duration
     let targetLength=$min*60+$sec-$ending
@@ -47,6 +46,7 @@ do
     let sec=$targetLength-$min*60
     formatLength=00:$min:$sec
     echo Target length: $formatLength
+```
 
     y | ffmpeg -i "$s" $dest/${title}${count}
     # y | ffmpeg -i "$s" -to $formatLength $dest/$title_$count.mp3
