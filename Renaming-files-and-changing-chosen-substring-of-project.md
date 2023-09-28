@@ -3,23 +3,11 @@ I created this bash script when I was faced to a particular task at my previous 
 ***
 
 Unfortunately there wasn't an editor that would do this automatically, and therefore the fastest way to create a new module was to actually copy a previous existing one, delete unused stuff and changing names and all their references across the project... 
-I therefore created [this script](https://github.com/Kraddak/UnixShellStudy/blob/master/renameClass.sh#L1) in order to do the renaming part of this process, which was needed any time a new module creation was needed.
+I therefore created [this script](https://github.com/Kraddak/UnixShellStudy/blob/master/renameClass.sh#L1) in order to do the renaming part of this process, which was needed any time a new module creation was desired.
 
 
 
 ```bash
-#!/bin/bash
-
-src='/tmp/project'
-
-# Select the names to change
-original=( "old1" "old2")
-substitutes=("new1"  "new2")
-
-exec 3< $src
-
-fileNames=( $(find "$src") )
-
 for ((i=${#fileNames[@]}-1; i>=0; i--)); do
 
     right="${fileNames[$i]/\/*\//}"    
